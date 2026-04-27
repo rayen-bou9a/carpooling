@@ -9,6 +9,62 @@ public class UpdateTrajetDto {
     private String capaciteBagageTotal;
     private Long vehiculeId;
 
+    private boolean placeAvantDroit = false;
+    private boolean placeArrierreGauche = false;
+    private boolean placeArrierreMilieu = false;
+    private boolean placeArrierreDroit = false;
+    
+
+
+    public boolean isPlaceAvantDroit() {
+        return this.placeAvantDroit;
+    }
+
+    public boolean getPlaceAvantDroit() {
+        return this.placeAvantDroit;
+    }
+
+    public void setPlaceAvantDroit(boolean placeAvantDroit) {
+        this.placeAvantDroit = placeAvantDroit;
+    }
+
+    public boolean isPlaceArrierreGauche() {
+        return this.placeArrierreGauche;
+    }
+
+    public boolean getPlaceArrierreGauche() {
+        return this.placeArrierreGauche;
+    }
+
+    public void setPlaceArrierreGauche(boolean placeArrierreGauche) {
+        this.placeArrierreGauche = placeArrierreGauche;
+    }
+
+    public boolean isPlaceArrierreMilieu() {
+        return this.placeArrierreMilieu;
+    }
+
+    public boolean getPlaceArrierreMilieu() {
+        return this.placeArrierreMilieu;
+    }
+
+    public void setPlaceArrierreMilieu(boolean placeArrierreMilieu) {
+        this.placeArrierreMilieu = placeArrierreMilieu;
+    }
+
+    public boolean isPlaceArrierreDroit() {
+        return this.placeArrierreDroit;
+    }
+
+    public boolean getPlaceArrierreDroit() {
+        return this.placeArrierreDroit;
+    }
+
+    public void setPlaceArrierreDroit(boolean placeArrierreDroit) {
+        this.placeArrierreDroit = placeArrierreDroit;
+    }
+
+
     public LocalDateTime getDateHeureDepart() {
         return this.dateHeureDepart;
     }

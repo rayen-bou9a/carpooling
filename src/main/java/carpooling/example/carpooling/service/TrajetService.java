@@ -72,11 +72,19 @@ public class TrajetService {
         if (Float.parseFloat(dto.getPrixPlace()) > 0)
             trajet.setPrixPlace(
                 dto.getPrixPlace());
-
-        if (Float.parseFloat(dto.getCapaciteBagageTotal()) > 0)
+        
+        if (dto.getCapaciteBagageTotal()!=null) {
+            if (Float.parseFloat(dto.getCapaciteBagageTotal()) > 0)
             trajet.setCapaciteBagageTotal(
                 dto.getCapaciteBagageTotal());
 
+        }
+
+        if (dto.getNbrePlacesTotal()!=null) {
+            trajet.setNbrePlacesTotal(
+                dto.getNbrePlacesTotal());
+        }
+        
         if (dto.getVehiculeId() != null) {
             Vehicule vehicule = vehiculeRepository
                 .findById(dto.getVehiculeId())
@@ -85,6 +93,11 @@ public class TrajetService {
                         "Vehicule non trouvé"));
             trajet.setVehicule(vehicule);
         }
+        trajet.setPlaceArrierreDroit(dto.getPlaceArrierreDroit());
+        trajet.setPlaceArrierreGauche(dto.getPlaceArrierreGauche());
+        trajet.setPlaceAvantDroit(dto.getPlaceAvantDroit());
+        trajet.setPlaceArrierreMilieu(dto.getPlaceArrierreMilieu());
+
 
         trajetRepository.save(trajet);
     }

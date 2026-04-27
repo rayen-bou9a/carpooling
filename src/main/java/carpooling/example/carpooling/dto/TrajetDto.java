@@ -20,6 +20,7 @@ public class TrajetDto {
     private boolean placeArrierreGauche = false;
     private boolean placeArrierreMilieu = false;
     private boolean placeArrierreDroit = false;
+    
 
     private Long chauffeurId;
     private String nomChauffeur;

@@ -15,8 +15,10 @@ import carpooling.example.carpooling.dto.UpdateTrajetDto;
 import carpooling.example.carpooling.model.Chauffeur;
 import carpooling.example.carpooling.model.Trajet;
 import carpooling.example.carpooling.model.Vehicule;
+import carpooling.example.carpooling.model.enums.StatutReservation;
 import carpooling.example.carpooling.model.enums.StautTrajet;
 import carpooling.example.carpooling.repository.ChauffeurRepository;
+import carpooling.example.carpooling.repository.ReservationRepository;
 import carpooling.example.carpooling.repository.TrajetRepository;
 import carpooling.example.carpooling.repository.VehiculeRepository;
 
@@ -31,6 +33,9 @@ public class TrajetService {
 
     @Autowired
     VehiculeRepository vehiculeRepository;
+
+    @Autowired
+    ReservationRepository reservationRepository;
 
     public void addTrajet(Long chauffeurId,Long vehiculeId,TrajetDto trajetDto){
         Trajet trajet = trajetDtoToTrajet(trajetDto);
@@ -105,7 +110,12 @@ public class TrajetService {
     public void annulerTrajet(Long id){
         Trajet trajet = trajetRepository.findById(id).get();
         trajet.setStatutTrajet(StautTrajet.ANNULE);
+        
+        for(int i=0;i<trajet.getReservations().size();i++){
+            trajet.getReservations().get(i).setStatutReservation(StatutReservation.ANNULE_PAR_CHAUFFEUR);
+        }
         trajetRepository.save(trajet);
+        
     }
 
     public TrajetDto getTrajet(Long id){

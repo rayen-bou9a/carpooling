@@ -3,5 +3,6 @@ package carpooling.example.carpooling.model.enums;
 public enum StatutReservation {
     ACTIVE,
     ANNULE,
-    TERMINE
+    TERMINE,
+    ANNULE_PAR_CHAUFFEUR
 }

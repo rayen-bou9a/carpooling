@@ -64,7 +64,9 @@ public class EvaluationService {
         EvaluationDto dto = new EvaluationDto();
         dto.setCommentaire(evaluation.getCommentaire());
         dto.setNote(evaluation.getNote());
-
+        dto.setChauffeurId(evaluation.getChauffeur().getId());
+        dto.setPassagerId(evaluation.getReservation().getPassager().getId());
+        dto.setNomPassager(evaluation.getReservation().getPassager().getNom());
         return dto;
     }
 

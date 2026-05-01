@@ -6,6 +6,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import carpooling.example.carpooling.dto.NotificationDto;
 import carpooling.example.carpooling.dto.ReservationDto;
 import carpooling.example.carpooling.dto.ReservationRegisterDto;
 import carpooling.example.carpooling.model.Passager;
@@ -13,6 +14,7 @@ import carpooling.example.carpooling.model.Reservation;
 import carpooling.example.carpooling.model.Trajet;
 import carpooling.example.carpooling.model.enums.StatutReservation;
 import carpooling.example.carpooling.model.enums.StautTrajet;
+import carpooling.example.carpooling.model.enums.TypeNotification;
 import carpooling.example.carpooling.repository.PassagerRepository;
 import carpooling.example.carpooling.repository.ReservationRepository;
 import carpooling.example.carpooling.repository.TrajetRepository;
@@ -29,6 +31,9 @@ public class ReservationService {
     @Autowired
     TrajetRepository trajetRepository;
 
+    @Autowired
+    NotificationService notificationService;
+
     public void addReservation(Long passgerId,Long trajetId,ReservationRegisterDto reservationRegisterDto){
         Passager passager = passagerRepository.findById(passgerId).get();
         Trajet trajet = trajetRepository.findById(trajetId).get();
@@ -44,6 +49,9 @@ public class ReservationService {
             reservation.setPlaceArrierreGauche(reservationRegisterDto.getPlaceArrierreGauche());
             reservation.setPlaceArrierreMilieu(reservationRegisterDto.getPlaceArrierreMilieu());
             reservation.setPlaceArrierreDroit(reservationRegisterDto.getPlaceArrierreDroit());
+            NotificationDto notificationDto=new NotificationDto();
+            notificationDto.setTypeNotification(TypeNotification.RESERVATION_AJOUTER);
+            notificationService.addNotification(trajet.getChauffeur().getId(),notificationDto);
             if(reservation.getPlaceAvantDroit()==true){
                 trajet.setPlaceAvantDroit(true);
             }
@@ -58,7 +66,10 @@ public class ReservationService {
             }
             if (Integer.parseInt(trajet.getNbrePlacesDisponibles()) == 0) {
                 trajet.setStatutTrajet(StautTrajet.COMPLET);
+                notificationDto.setTypeNotification(TypeNotification.TRAJET_COMPLET);
+                notificationService.addNotification(trajet.getChauffeur().getId(),notificationDto);
             }
+
             trajetRepository.save(trajet);
         }
 
@@ -67,6 +78,9 @@ public class ReservationService {
     public void annulerReservation(Long reservationId){
         Reservation reservation=reservationRepository.findById(reservationId).get();
         Trajet trajet=reservation.getTrajet();
+        NotificationDto notificationDto =new NotificationDto();
+        notificationDto.setTypeNotification(TypeNotification.ANNULATION_PASSAGER);
+        notificationService.addNotification(trajet.getChauffeur().getId(), notificationDto);
         reservation.setStatutReservation(StatutReservation.ANNULE);
         if (trajet.getNbrePlacesDisponibles().equals("0")) {
             trajet.setStatutTrajet(StautTrajet.OUVERT);

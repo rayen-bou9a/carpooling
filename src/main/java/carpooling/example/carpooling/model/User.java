@@ -2,6 +2,7 @@ package carpooling.example.carpooling.model;
 
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 import carpooling.example.carpooling.model.enums.StatutUser;
 import jakarta.persistence.DiscriminatorColumn;
@@ -13,6 +14,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Inheritance;
 import jakarta.persistence.InheritanceType;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
 
@@ -101,6 +103,22 @@ public abstract class User {
     public void setTelephone(String telephone) {
         this.telephone = telephone;
     }
+
+    @OneToMany(mappedBy = "user")
+    List<Notification> notifications;
+    
+    public void setDateCreation(LocalDateTime dateCreation) {
+        this.dateCreation = dateCreation;
+    }
+
+    public List<Notification> getNotifications() {
+        return this.notifications;
+    }
+
+    public void setNotifications(List<Notification> notifications) {
+        this.notifications = notifications;
+    }
+
 
    
 

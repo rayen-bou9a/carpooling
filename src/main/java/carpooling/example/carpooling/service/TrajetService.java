@@ -10,6 +10,7 @@ import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import carpooling.example.carpooling.dto.NotificationDto;
 import carpooling.example.carpooling.dto.TrajetDto;
 import carpooling.example.carpooling.dto.UpdateTrajetDto;
 import carpooling.example.carpooling.model.Chauffeur;
@@ -17,6 +18,7 @@ import carpooling.example.carpooling.model.Trajet;
 import carpooling.example.carpooling.model.Vehicule;
 import carpooling.example.carpooling.model.enums.StatutReservation;
 import carpooling.example.carpooling.model.enums.StautTrajet;
+import carpooling.example.carpooling.model.enums.TypeNotification;
 import carpooling.example.carpooling.repository.ChauffeurRepository;
 import carpooling.example.carpooling.repository.ReservationRepository;
 import carpooling.example.carpooling.repository.TrajetRepository;
@@ -36,6 +38,9 @@ public class TrajetService {
 
     @Autowired
     ReservationRepository reservationRepository;
+
+    @Autowired
+    NotificationService notificationService;
 
     public void addTrajet(Long chauffeurId,Long vehiculeId,TrajetDto trajetDto){
         Trajet trajet = trajetDtoToTrajet(trajetDto);
@@ -110,6 +115,11 @@ public class TrajetService {
     public void annulerTrajet(Long id){
         Trajet trajet = trajetRepository.findById(id).get();
         trajet.setStatutTrajet(StautTrajet.ANNULE);
+        NotificationDto notificationDto=new NotificationDto();
+        notificationDto.setTypeNotification(TypeNotification.ANNULATION_CHAUFFEUR);
+        for(int i=0;i<trajet.getReservations().size();i++){
+            notificationService.addNotification(trajet.getReservations().get(i).getPassager().getId(), notificationDto);
+        }
         
         for(int i=0;i<trajet.getReservations().size();i++){
             trajet.getReservations().get(i).setStatutReservation(StatutReservation.ANNULE_PAR_CHAUFFEUR);

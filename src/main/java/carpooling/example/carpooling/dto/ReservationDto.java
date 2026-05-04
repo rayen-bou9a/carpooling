@@ -3,6 +3,7 @@ package carpooling.example.carpooling.dto;
 import java.time.LocalDateTime;
 
 import carpooling.example.carpooling.model.enums.StatutReservation;
+import carpooling.example.carpooling.model.enums.StautTrajet;
 
 public class ReservationDto {
     private LocalDateTime dateReservation;
@@ -12,6 +13,84 @@ public class ReservationDto {
     private boolean placeArrierreGauche;
     private boolean placeArrierreMilieu;
     private boolean placeArrierreDroit;
+
+    private Long trajet_id;
+    private String villeDepart;
+    private String villeArrivee;
+    private LocalDateTime dateHeureDepart;
+    private String prixPlace;
+    private StautTrajet statutTrajet;
+
+    private String nomChauffeur;
+    private Double noteMoyenne;
+
+
+    public String getVilleDepart() {
+        return this.villeDepart;
+    }
+
+    public void setVilleDepart(String villeDepart) {
+        this.villeDepart = villeDepart;
+    }
+
+    public String getVilleArrivee() {
+        return this.villeArrivee;
+    }
+
+    public void setVilleArrivee(String villeArrivee) {
+        this.villeArrivee = villeArrivee;
+    }
+
+    public LocalDateTime getDateHeureDepart() {
+        return this.dateHeureDepart;
+    }
+
+    public void setDateHeureDepart(LocalDateTime dateHeureDepart) {
+        this.dateHeureDepart = dateHeureDepart;
+    }
+
+    public String getPrixPlace() {
+        return this.prixPlace;
+    }
+
+    public void setPrixPlace(String prixPlace) {
+        this.prixPlace = prixPlace;
+    }
+
+    public StautTrajet getStatutTrajet() {
+        return this.statutTrajet;
+    }
+
+    public void setStatutTrajet(StautTrajet statutTrajet) {
+        this.statutTrajet = statutTrajet;
+    }
+
+    public String getNomChauffeur() {
+        return this.nomChauffeur;
+    }
+
+    public void setNomChauffeur(String nomChauffeur) {
+        this.nomChauffeur = nomChauffeur;
+    }
+
+    public Double getNoteMoyenne() {
+        return this.noteMoyenne;
+    }
+
+    public void setNoteMoyenne(Double noteMoyenne) {
+        this.noteMoyenne = noteMoyenne;
+    }
+
+
+
+    public Long getTrajet_id() {
+        return this.trajet_id;
+    }
+
+    public void setTrajet_id(Long trajet_id) {
+        this.trajet_id = trajet_id;
+    }
+
 
 
     public boolean isPlaceAvantDroit() {

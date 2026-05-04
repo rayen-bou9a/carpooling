@@ -117,6 +117,16 @@ public class ReservationService {
         reservationDto.setPlaceArrierreGauche(reservation.getPlaceArrierreGauche());
         reservationDto.setPlaceArrierreMilieu(reservation.getPlaceArrierreMilieu());
         reservationDto.setPlaceArrierreDroit(reservation.getPlaceArrierreDroit());
+        reservationDto.setTrajet_id(reservation.getTrajet().getId());
+        reservationDto.setDateHeureDepart(reservation.getTrajet().getDateHeureDepart());
+        reservationDto.setVilleDepart(reservation.getTrajet().getVilleDepart());
+        reservationDto.setVilleArrivee(reservation.getTrajet().getVilleArrivee());
+        reservationDto.setPrixPlace(reservation.getTrajet().getPrixPlace());
+        reservationDto.setStatutTrajet(reservation.getTrajet().getStatutTrajet());
+
+        reservationDto.setNomChauffeur(reservation.getTrajet().getChauffeur().getNom());
+        reservationDto.setNoteMoyenne(reservation.getTrajet().getChauffeur().getNoteMoyenne());
+
         return reservationDto;
     }
 

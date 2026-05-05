@@ -117,6 +117,8 @@ public class ReservationService {
         reservationDto.setPlaceArrierreGauche(reservation.getPlaceArrierreGauche());
         reservationDto.setPlaceArrierreMilieu(reservation.getPlaceArrierreMilieu());
         reservationDto.setPlaceArrierreDroit(reservation.getPlaceArrierreDroit());
+        reservationDto.setId(reservation.getId());
+
         reservationDto.setTrajet_id(reservation.getTrajet().getId());
         reservationDto.setDateHeureDepart(reservation.getTrajet().getDateHeureDepart());
         reservationDto.setVilleDepart(reservation.getTrajet().getVilleDepart());

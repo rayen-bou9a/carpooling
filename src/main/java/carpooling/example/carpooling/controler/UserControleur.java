@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 public class UserControleur {
     @Autowired
     UserService userService;
+    
     @GetMapping("/user/{id}")
     public UserDto getUser(@PathVariable long id) {
         return userService.getUserById(id);

@@ -13,6 +13,7 @@ public class ReservationDto {
     private boolean placeArrierreGauche;
     private boolean placeArrierreMilieu;
     private boolean placeArrierreDroit;
+    private Long id;
 
     private Long trajet_id;
     private String villeDepart;
@@ -23,6 +24,16 @@ public class ReservationDto {
 
     private String nomChauffeur;
     private Double noteMoyenne;
+
+
+
+    public Long getId() {
+        return this.id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
 
 
     public String getVilleDepart() {
